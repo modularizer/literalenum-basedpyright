@@ -675,6 +675,11 @@ export const enum ClassTypeFlags {
     // This class is rejected when used as the second argument to
     // an isinstance or issubclass call.
     IllegalIsinstanceClass = 1 << 24,
+
+    // The class has a base class or metaclass of LiteralEnum/LiteralEnumMeta,
+    // meaning its members are plain literal values and the class can be used
+    // as a Literal union in annotation context.
+    LiteralEnumClass = 1 << 25,
 }
 
 export interface DataClassBehaviors {
@@ -1249,6 +1254,10 @@ export namespace ClassType {
 
     export function isEnumClass(classType: ClassType) {
         return !!(classType.shared.flags & ClassTypeFlags.EnumClass);
+    }
+
+    export function isLiteralEnumClass(classType: ClassType) {
+        return !!(classType.shared.flags & ClassTypeFlags.LiteralEnumClass);
     }
 
     export function isPropertyClass(classType: ClassType) {

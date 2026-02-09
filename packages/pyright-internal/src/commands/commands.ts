@@ -8,16 +8,16 @@
  */
 
 export const enum Commands {
-    createTypeStub = 'basedpyright.createtypestub',
-    restartServer = 'basedpyright.restartserver',
-    orderImports = 'basedpyright.organizeimports',
-    unusedImport = 'basedpyright.unusedImport',
-    dumpFileDebugInfo = 'basedpyright.dumpFileDebugInfo',
-    dumpTokens = 'basedpyright.dumpTokens',
-    dumpNodes = 'basedpyright.dumpNodes',
-    dumpTypes = 'basedpyright.dumpTypes',
-    dumpCachedTypes = 'basedpyright.dumpCachedTypes',
-    dumpCodeFlowGraph = 'basedpyright.dumpCodeFlowGraph',
-    import = 'basedpyright.import',
-    writeBaseline = 'basedpyright.writeBaseline',
+    createTypeStub = 'literalenum-basedpyright.createtypestub',
+    restartServer = 'literalenum-basedpyright.restartserver',
+    orderImports = 'literalenum-basedpyright.organizeimports',
+    unusedImport = 'literalenum-basedpyright.unusedImport',
+    dumpFileDebugInfo = 'literalenum-basedpyright.dumpFileDebugInfo',
+    dumpTokens = 'literalenum-basedpyright.dumpTokens',
+    dumpNodes = 'literalenum-basedpyright.dumpNodes',
+    dumpTypes = 'literalenum-basedpyright.dumpTypes',
+    dumpCachedTypes = 'literalenum-basedpyright.dumpCachedTypes',
+    dumpCodeFlowGraph = 'literalenum-basedpyright.dumpCodeFlowGraph',
+    import = 'literalenum-basedpyright.import',
+    writeBaseline = 'literalenum-basedpyright.writeBaseline',
 }

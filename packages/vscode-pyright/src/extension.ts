@@ -57,22 +57,22 @@ const pythonPathChangedListenerMap = new Map<string, string>();
 const defaultHeapSize = 3072;
 
 export async function activate(context: ExtensionContext) {
-    const pyrightLanguageServerEnabled = !workspace.getConfiguration('basedpyright').get('disableLanguageServices');
+    const pyrightLanguageServerEnabled = !workspace.getConfiguration('literalenum-basedpyright').get('disableLanguageServices');
     const languageServerSetting = workspace.getConfiguration('python').get('languageServer');
     const moreInfo = 'More info';
     const openMoreInfo = () => env.openExternal(Uri.parse(`${website}/installation/ides/#vscode`));
 
-    // see if a python language server is set (ie. pylance or jedi), which would conflict with basedpyright
+    // see if a python language server is set (ie. pylance or jedi), which would conflict with literalenum-basedpyright
     if (
         pyrightLanguageServerEnabled &&
         // undefined if the python extension isn't installed
         languageServerSetting &&
         languageServerSetting !== 'None'
     ) {
-        const disablePythonLanguageServer = 'fix setting & use basedpyright LSP (recommended)';
-        const keepUsingExistingLanguageServer = `disable basedpyright LSP`;
+        const disablePythonLanguageServer = 'fix setting & use literalenum-basedpyright LSP (recommended)';
+        const keepUsingExistingLanguageServer = `disable literalenum-basedpyright LSP`;
         const result = await window.showWarningMessage(
-            `basedpyright has detected that \`python.languageServer\` is set to "${languageServerSetting}". This setting conflicts with basedpyright's language server and should be disabled.`,
+            `literalenum-basedpyright has detected that \`python.languageServer\` is set to "${languageServerSetting}". This setting conflicts with literalenum-basedpyright's language server and should be disabled.`,
             { modal: true },
             disablePythonLanguageServer,
             keepUsingExistingLanguageServer,
@@ -81,7 +81,7 @@ export async function activate(context: ExtensionContext) {
         if (result === disablePythonLanguageServer) {
             workspace.getConfiguration('python').update('languageServer', 'None');
         } else if (result === keepUsingExistingLanguageServer) {
-            workspace.getConfiguration('basedpyright').update('disableLanguageServices', true);
+            workspace.getConfiguration('literalenum-basedpyright').update('disableLanguageServices', true);
         } else if (result === moreInfo) {
             openMoreInfo();
         } else {
@@ -89,16 +89,16 @@ export async function activate(context: ExtensionContext) {
         }
     }
 
-    // See if Pylance is installed. If so, make sure its config doesn't conflict with basedpyright's
+    // See if Pylance is installed. If so, make sure its config doesn't conflict with literalenum-basedpyright's
     if (
         extensions.getExtension('ms-python.vscode-pylance') &&
-        ['python', 'basedpyright'].every(
+        ['python', 'literalenum-basedpyright'].every(
             (section) => workspace.getConfiguration(`${section}.analysis`).get('typeCheckingMode') !== 'off'
         )
     ) {
         const disablePylance = 'Yes';
         const result = await window.showWarningMessage(
-            'basedpyright has detected that Pylance is installed and its type checking is enabled. This will result in duplicated diagnostics.' +
+            'literalenum-basedpyright has detected that Pylance is installed and its type checking is enabled. This will result in duplicated diagnostics.' +
                 " Would you like to disable Pylance's type checking?",
             { modal: true },
             disablePylance,
@@ -115,7 +115,7 @@ export async function activate(context: ExtensionContext) {
 
     cancellationStrategy = new FileBasedCancellationStrategy();
     let serverOptions: ServerOptions | undefined = undefined;
-    if (workspace.getConfiguration('basedpyright').get('importStrategy') === 'fromEnvironment') {
+    if (workspace.getConfiguration('literalenum-basedpyright').get('importStrategy') === 'fromEnvironment') {
         const pythonApi = await PythonExtension.api();
         const isWindows = os.platform() === 'win32';
         const executableName = `basedpyright-langserver${isWindows ? '.exe' : ''}`;
@@ -125,7 +125,7 @@ export async function activate(context: ExtensionContext) {
             console.log('using pyright executable:', executablePath);
 
             // make a copy of the exe to avoid locking it, which would otherwise cause crashes when you try to
-            // update/uninstall basedpyright while vscode is open
+            // update/uninstall literalenum-basedpyright while vscode is open
             let copiedExecutablePath = path.join(executableDir, `_vscode_copy_${executableName}`);
             try {
                 await cp(executablePath, copiedExecutablePath, { force: true });
@@ -184,7 +184,7 @@ export async function activate(context: ExtensionContext) {
         ],
         synchronize: {
             // Synchronize the setting section to the server.
-            configurationSection: ['python', 'basedpyright'],
+            configurationSection: ['python', 'literalenum-basedpyright'],
         },
         connectionOptions: { cancellationStrategy: cancellationStrategy },
         middleware: {
@@ -206,7 +206,7 @@ export async function activate(context: ExtensionContext) {
                     }
 
                     for (const [i, item] of params.items.entries()) {
-                        if (item.section === 'basedpyright.analysis') {
+                        if (item.section === 'literalenum-basedpyright.analysis') {
                             const analysisConfig = workspace.getConfiguration(
                                 item.section,
                                 item.scopeUri ? Uri.parse(item.scopeUri) : undefined
@@ -256,13 +256,13 @@ export async function activate(context: ExtensionContext) {
             },
         },
         initializationOptions: {
-            diagnosticMode: workspace.getConfiguration('basedpyright.analysis').get('diagnosticMode'),
-            disablePullDiagnostics: workspace.getConfiguration('basedpyright').get('disablePullDiagnostics'),
+            diagnosticMode: workspace.getConfiguration('literalenum-basedpyright.analysis').get('diagnosticMode'),
+            disablePullDiagnostics: workspace.getConfiguration('literalenum-basedpyright').get('disablePullDiagnostics'),
         },
     };
 
     // Create the language client and start the client.
-    const client = new LanguageClient('basedpyright', toolName, serverOptions, clientOptions);
+    const client = new LanguageClient('literalenum-basedpyright', toolName, serverOptions, clientOptions);
     languageClient = client;
 
     // Register our custom commands.

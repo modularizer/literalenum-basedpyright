@@ -433,6 +433,21 @@ if (process.platform !== 'win32' || !process.env['CI']) {
         ]);
     });
 
+    test('literal_enum', () => {
+        const result = semanticTokenizeSampleFile('literal_enum.py');
+        expect(result).toStrictEqual([
+            { type: 'namespace', modifiers: [], start: 5, length: 18 },
+            { type: 'enum', modifiers: [], start: 31, length: 11 },
+            { type: 'enum', modifiers: ['declaration'], start: 51, length: 10 },
+            { type: 'enum', modifiers: [], start: 62, length: 11 },
+            { type: 'enumMember', modifiers: [], start: 80, length: 3 },
+            { type: 'enumMember', modifiers: [], start: 96, length: 4 },
+            { type: 'variable', modifiers: [], start: 111, length: 1 },
+            { type: 'enum', modifiers: [], start: 115, length: 10 },
+            { type: 'enumMember', modifiers: [], start: 126, length: 3 },
+        ]);
+    });
+
     test('type annotation', () => {
         const result = semanticTokenizeSampleFile('type_annotation.py');
         expect(result).toStrictEqual([

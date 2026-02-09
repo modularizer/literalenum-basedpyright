@@ -157,6 +157,7 @@ import {
     isEnumClassWithMembers,
     isEnumMetaclass,
 } from './enums';
+import { isLiteralEnumBaseClass, isLiteralEnumMetaclass, getTypeOfLiteralEnumMember, getLiteralEnumUnionType } from './literalEnum';
 import { applyFunctionTransform } from './functionTransform';
 import { createNamedTupleType } from './namedTuples';
 import {
@@ -1967,6 +1968,15 @@ export function createTypeEvaluator(
 
         if (isModule(annotationType)) {
             addDiagnostic(DiagnosticRule.reportGeneralTypeIssues, LocMessage.moduleAsType(), node);
+        }
+
+        // Expand LiteralEnum classes in annotation position to their
+        // literal union types. e.g. HttpMethod → Literal["GET"] | Literal["POST"]
+        if (isInstantiableClass(annotationType) && ClassType.isLiteralEnumClass(annotationType)) {
+            const unionType = getLiteralEnumUnionType(evaluatorInterface, annotationType, node);
+            if (unionType) {
+                return unionType;
+            }
         }
 
         return convertToInstance(annotationType);
@@ -6028,6 +6038,21 @@ export function createTypeEvaluator(
                                 node.d.member,
                                 diag.getEffectiveTextRange() ?? node.d.member
                             );
+                        }
+                    }
+                }
+
+                // Handle LiteralEnum member access (e.g. HttpMethod.GET → Literal["GET"]).
+                if (!typeResult) {
+                    const literalEnumMemberResult = getTypeOfLiteralEnumMember(
+                        evaluatorInterface,
+                        baseType,
+                        memberName,
+                        isIncomplete
+                    );
+                    if (literalEnumMemberResult) {
+                        if (usage.method === 'get') {
+                            typeResult = literalEnumMemberResult;
                         }
                     }
                 }
@@ -17974,6 +17999,10 @@ export function createTypeEvaluator(
                             classType.shared.flags |= ClassTypeFlags.EnumClass;
                         }
 
+                        if (ClassType.isLiteralEnumClass(argType) || isLiteralEnumBaseClass(argType)) {
+                            classType.shared.flags |= ClassTypeFlags.LiteralEnumClass;
+                        }
+
                         // Determine if the class is abstract. Protocol classes support abstract methods
                         // because they are constructed by the _ProtocolMeta metaclass, which derives
                         // from ABCMeta.
@@ -18375,6 +18404,10 @@ export function createTypeEvaluator(
                     if (isInstantiableClass(metaclassType)) {
                         if (isEnumMetaclass(metaclassType)) {
                             classType.shared.flags |= ClassTypeFlags.EnumClass;
+                        }
+
+                        if (isLiteralEnumMetaclass(metaclassType)) {
+                            classType.shared.flags |= ClassTypeFlags.LiteralEnumClass;
                         }
 
                         if (derivesFromStdlibClass(metaclassType, 'ABCMeta')) {

@@ -259,7 +259,7 @@ export abstract class RealLanguageServer extends LanguageServerBase {
             }
 
             const pyrightSection =
-                (await this.getConfiguration(workspace.rootUri, 'basedpyright')) ||
+                (await this.getConfiguration(workspace.rootUri, 'literalenum-basedpyright')) ||
                 // this is undocumented, but we support the old section names for backwards compatibility with the pycharm pyright plugin
                 (await this.getConfiguration(workspace.rootUri, 'pyright'));
             if (pyrightSection) {

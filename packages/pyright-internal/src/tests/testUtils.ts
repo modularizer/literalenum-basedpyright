@@ -149,7 +149,8 @@ export function typeAnalyzeSampleFiles(
 }
 
 export const semanticTokenizeSampleFile = (fileName: string): SemanticTokenItem[] => {
-    const program = createProgram();
+    const projectRoot = UriEx.file(resolveSampleFilePath('semantic_highlighting'));
+    const program = createProgram(new ConfigOptions(projectRoot));
     const fileUri = UriEx.file(resolveSampleFilePath(path.join('semantic_highlighting', fileName)));
     program.setTrackedFiles([fileUri]);
     const walker = new SemanticTokensWalker(program.evaluator!);

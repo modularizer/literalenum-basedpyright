@@ -788,7 +788,7 @@ export abstract class LanguageServerBase implements LanguageServerInterface, Dis
                 documentOnTypeFormattingProvider: { firstTriggerCharacter: '{' },
             },
             serverInfo: {
-                name: 'basedpyright',
+                name: 'literalenum-basedpyright',
                 version: this.serverOptions.version,
             },
         };

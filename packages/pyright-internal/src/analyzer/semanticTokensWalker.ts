@@ -41,6 +41,7 @@ import { ScopeType } from './scope';
 import { assertNever } from '../common/debug';
 import { getDeclaration } from './analyzerNodeInfo';
 import { isDeclInEnumClass } from './enums';
+import { isDeclInLiteralEnumClass } from './literalEnum';
 import { getEnclosingClass, isWriteAccess } from './parseTreeUtils';
 import { ClassMember, MemberAccessFlags, allSubtypes, isProperty, lookUpClassMember } from './typeUtils';
 
@@ -377,7 +378,7 @@ export class SemanticTokensWalker extends ParseTreeWalker {
             modifiers.push(SemanticTokenModifiers.defaultLibrary, CustomSemanticTokenModifiers.builtin);
 
         if (applyClassMemberAccess) this._applyClassMemberAccessModifiers(node, declarations, modifiers);
-        return ClassType.isEnumClass(classType) ? SemanticTokenTypes.enum : SemanticTokenTypes.class;
+        return (ClassType.isEnumClass(classType) || ClassType.isLiteralEnumClass(classType)) ? SemanticTokenTypes.enum : SemanticTokenTypes.class;
     }
 
     /** This is used for both variables and parameters, as specified by `isParam`. */
@@ -405,9 +406,9 @@ export class SemanticTokensWalker extends ParseTreeWalker {
                 modifiers.push(CustomSemanticTokenModifiers.builtin);
             }
 
-            // Mark as enumMember if any declaration is in enum class
+            // Mark as enumMember if any declaration is in enum class or LiteralEnum class
             const isEnumMember = declarations.some(
-                (decl) => isVariableDeclaration(decl) && isDeclInEnumClass(this._evaluator, decl)
+                (decl) => isVariableDeclaration(decl) && (isDeclInEnumClass(this._evaluator, decl) || isDeclInLiteralEnumClass(this._evaluator, decl))
             );
             if (isEnumMember) {
                 return SemanticTokenTypes.enumMember;

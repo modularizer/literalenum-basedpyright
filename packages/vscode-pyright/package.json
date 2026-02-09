@@ -1,7 +1,7 @@
 {
     "name": "vscode-pyright",
-    "displayName": "BasedPyright",
-    "description": "VS Code static type checking for Python (but based)",
+    "displayName": "LiteralEnum BasedPyright",
+    "description": "VS Code static type checking for Python with LiteralEnum support",
     "version": "1.1.408",
     "private": true,
     "license": "MIT",
@@ -27,7 +27,7 @@
         "workspaceContains:pyrightconfig.json",
         "workspaceContains:pyproject.toml"
     ],
-    "icon": "images/pyright-icon.png",
+    "icon": "images/icon.png",
     "main": "./dist/extension.js",
     "contributes": {
         "languages": [
@@ -56,55 +56,55 @@
         ],
         "commands": [
             {
-                "command": "basedpyright.organizeimports",
+                "command": "literalenum-basedpyright.organizeimports",
                 "title": "Organize Imports",
-                "category": "basedpyright"
+                "category": "literalenum-basedpyright"
             },
             {
-                "command": "basedpyright.restartserver",
+                "command": "literalenum-basedpyright.restartserver",
                 "title": "Restart Server",
-                "category": "basedpyright"
+                "category": "literalenum-basedpyright"
             },
             {
-                "command": "basedpyright.dumpTokens",
+                "command": "literalenum-basedpyright.dumpTokens",
                 "title": "Dump token streams ...",
-                "category": "basedpyright",
+                "category": "literalenum-basedpyright",
                 "enablement": "editorLangId == python && pyright.development"
             },
             {
-                "command": "basedpyright.dumpNodes",
+                "command": "literalenum-basedpyright.dumpNodes",
                 "title": "Dump parse tree ...",
-                "category": "basedpyright",
+                "category": "literalenum-basedpyright",
                 "enablement": "editorLangId == python && pyright.development"
             },
             {
-                "command": "basedpyright.dumpTypes",
+                "command": "literalenum-basedpyright.dumpTypes",
                 "title": "Dump type info ...",
-                "category": "basedpyright",
+                "category": "literalenum-basedpyright",
                 "enablement": "editorLangId == python && pyright.development"
             },
             {
-                "command": "basedpyright.dumpCachedTypes",
+                "command": "literalenum-basedpyright.dumpCachedTypes",
                 "title": "Dump cached type info ...",
-                "category": "basedpyright",
+                "category": "literalenum-basedpyright",
                 "enablement": "editorLangId == python && pyright.development"
             },
             {
-                "command": "basedpyright.dumpCodeFlowGraph",
+                "command": "literalenum-basedpyright.dumpCodeFlowGraph",
                 "title": "Dump code flow graph for node ...",
-                "category": "basedpyright",
+                "category": "literalenum-basedpyright",
                 "enablement": "editorLangId == python && pyright.development"
             },
             {
-                "command": "basedpyright.writeBaseline",
+                "command": "literalenum-basedpyright.writeBaseline",
                 "title": "Write new errors to baseline",
-                "category": "basedpyright"
+                "category": "literalenum-basedpyright"
             }
         ],
         "menus": {
             "editor/context": [
                 {
-                    "command": "basedpyright.organizeimports",
+                    "command": "literalenum-basedpyright.organizeimports",
                     "title": "Pyright: Organize Imports",
                     "group": "Pyright",
                     "when": "editorLangId == python"
@@ -112,44 +112,44 @@
             ],
             "commandPalette": [
                 {
-                    "command": "basedpyright.dumpTokens",
+                    "command": "literalenum-basedpyright.dumpTokens",
                     "when": "editorLangId == python && pyright.development"
                 },
                 {
-                    "command": "basedpyright.dumpNodes",
+                    "command": "literalenum-basedpyright.dumpNodes",
                     "when": "editorLangId == python && pyright.development"
                 },
                 {
-                    "command": "basedpyright.dumpTypes",
+                    "command": "literalenum-basedpyright.dumpTypes",
                     "when": "editorLangId == python && pyright.development"
                 },
                 {
-                    "command": "basedpyright.dumpCachedTypes",
+                    "command": "literalenum-basedpyright.dumpCachedTypes",
                     "when": "editorLangId == python && pyright.development"
                 },
                 {
-                    "command": "basedpyright.dumpCodeFlowGraph",
+                    "command": "literalenum-basedpyright.dumpCodeFlowGraph",
                     "when": "editorLangId == python && pyright.development"
                 }
             ]
         },
         "configuration": {
             "type": "object",
-            "title": "basedpyright",
+            "title": "literalenum-basedpyright",
             "properties": {
-                "basedpyright.analysis.autoImportCompletions": {
+                "literalenum-basedpyright.analysis.autoImportCompletions": {
                     "type": "boolean",
                     "default": true,
                     "description": "Offer auto-import completions.",
                     "scope": "resource"
                 },
-                "basedpyright.analysis.autoSearchPaths": {
+                "literalenum-basedpyright.analysis.autoSearchPaths": {
                     "type": "boolean",
                     "default": true,
                     "description": "Automatically add common search paths like 'src'?",
                     "scope": "resource"
                 },
-                "basedpyright.analysis.extraPaths": {
+                "literalenum-basedpyright.analysis.extraPaths": {
                     "type": "array",
                     "default": [],
                     "items": {
@@ -158,19 +158,19 @@
                     "description": "Additional import search resolution paths",
                     "scope": "resource"
                 },
-                "basedpyright.analysis.stubPath": {
+                "literalenum-basedpyright.analysis.stubPath": {
                     "type": "string",
                     "default": "typings",
                     "description": "Path to directory containing custom type stub files.",
                     "scope": "resource"
                 },
-                "basedpyright.analysis.baselineFile": {
+                "literalenum-basedpyright.analysis.baselineFile": {
                     "type": "string",
                     "default": "",
                     "markdownDescription": "Path to the baseline file. Defaults to `./.basedpyright/baseline.json`",
                     "scope": "resource"
                 },
-                "basedpyright.analysis.baselineMode": {
+                "literalenum-basedpyright.analysis.baselineMode": {
                     "type": "string",
                     "default": "auto",
                     "enum": [
@@ -184,13 +184,13 @@
                     "markdownDescription": "Controls how the baseline file is updated when files are saved.",
                     "scope": "resource"
                 },
-                "basedpyright.analysis.configFilePath": {
+                "literalenum-basedpyright.analysis.configFilePath": {
                     "type": "string",
                     "default": "",
                     "markdownDescription": "Path to the directory or file containing the Pyright configuration (`pyrightconfig.json` or `pyproject.toml`). If a directory is specified, basedpyright will search for the config file in that directory. This is useful for monorepo structures where the config file is in a subdirectory. Example: `${workspaceFolder}/backend`",
                     "scope": "resource"
                 },
-                "basedpyright.analysis.diagnosticMode": {
+                "literalenum-basedpyright.analysis.diagnosticMode": {
                     "type": "string",
                     "default": "openFilesOnly",
                     "enum": [
@@ -203,7 +203,7 @@
                     ],
                     "scope": "resource"
                 },
-                "basedpyright.analysis.include": {
+                "literalenum-basedpyright.analysis.include": {
                     "type": "array",
                     "default": [],
                     "items": {
@@ -212,7 +212,7 @@
                     "description": "Paths of directories or files that should be included. If no paths are specified, pyright defaults to the workspace root directory. Paths may contain wildcard characters ** (a directory or multiple levels of directories), * (a sequence of zero or more characters), or ? (a single character).",
                     "scope": "resource"
                 },
-                "basedpyright.analysis.exclude": {
+                "literalenum-basedpyright.analysis.exclude": {
                     "type": "array",
                     "default": [],
                     "items": {
@@ -221,7 +221,7 @@
                     "description": "Paths of directories or files that should not be included. These override the include directories, allowing specific subdirectories to be excluded. Note that files in the exclude paths may still be included in the analysis if they are referenced (imported) by source files that are not excluded. Paths may contain wildcard characters ** (a directory or multiple levels of directories), * (a sequence of zero or more characters), or ? (a single character). If no exclude paths are specified, pyright automatically excludes the following: `**/node_modules`, `**/__pycache__`, `.git` and any virtual environment directories.",
                     "scope": "resource"
                 },
-                "basedpyright.analysis.ignore": {
+                "literalenum-basedpyright.analysis.ignore": {
                     "type": "array",
                     "default": [],
                     "items": {
@@ -230,9 +230,9 @@
                     "description": "Paths of directories or files whose diagnostic output (errors and warnings) should be suppressed even if they are an included file or within the transitive closure of an included file. Paths may contain wildcard characters ** (a directory or multiple levels of directories), * (a sequence of zero or more characters), or ? (a single character). If no value is provided, the value of python.linting.ignorePatterns (if set) will be used.",
                     "scope": "resource"
                 },
-                "basedpyright.analysis.diagnosticSeverityOverrides": {
+                "literalenum-basedpyright.analysis.diagnosticSeverityOverrides": {
                     "type": "object",
-                    "markdownDescription": "Allows a user to override the severity levels for individual diagnostics. Use the rule name as a key and one of \"error\", \"warning\", \"information\", \"none\", `true` (alias for \"error\") or `false` (alias for \"none\") as value. The default value shown for each diagnostic is the default when \"basedpyright.analysis.typeCheckingMode\" is set to \"standard\". See [here](https://docs.basedpyright.com/latest/configuration/config-files/#diagnostic-settings-defaults) for defaults for each type checking mode (\"off\", \"basic\", \"standard\", \"strict\", and \"all\").",
+                    "markdownDescription": "Allows a user to override the severity levels for individual diagnostics. Use the rule name as a key and one of \"error\", \"warning\", \"information\", \"none\", `true` (alias for \"error\") or `false` (alias for \"none\") as value. The default value shown for each diagnostic is the default when \"literalenum-basedpyright.analysis.typeCheckingMode\" is set to \"standard\". See [here](https://docs.basedpyright.com/latest/configuration/config-files/#diagnostic-settings-defaults) for defaults for each type checking mode (\"off\", \"basic\", \"standard\", \"strict\", and \"all\").",
                     "scope": "resource",
                     "properties": {
                         "reportGeneralTypeIssues": {
@@ -1835,13 +1835,13 @@
                         }
                     }
                 },
-                "basedpyright.analysis.fileEnumerationTimeout": {
+                "literalenum-basedpyright.analysis.fileEnumerationTimeout": {
                     "type": "integer",
                     "default": 10,
                     "description": "Timeout (in seconds) for file enumeration operations. Default is 10 seconds.",
                     "scope": "resource"
                 },
-                "basedpyright.analysis.logLevel": {
+                "literalenum-basedpyright.analysis.logLevel": {
                     "type": "string",
                     "default": "Information",
                     "description": "Specifies the level of logging for the Output panel",
@@ -1852,7 +1852,7 @@
                         "Trace"
                     ]
                 },
-                "basedpyright.analysis.typeCheckingMode": {
+                "literalenum-basedpyright.analysis.typeCheckingMode": {
                     "type": "string",
                     "default": "recommended",
                     "enum": [
@@ -1866,7 +1866,7 @@
                     "description": "Defines the default rule set for type checking.",
                     "scope": "resource"
                 },
-                "basedpyright.analysis.typeshedPaths": {
+                "literalenum-basedpyright.analysis.typeshedPaths": {
                     "type": "array",
                     "default": [],
                     "items": {
@@ -1875,31 +1875,31 @@
                     "description": "Paths to look for typeshed modules.",
                     "scope": "resource"
                 },
-                "basedpyright.analysis.useLibraryCodeForTypes": {
+                "literalenum-basedpyright.analysis.useLibraryCodeForTypes": {
                     "type": "boolean",
                     "default": true,
                     "description": "Use library implementations to extract type information when type stub is not present.",
                     "scope": "resource"
                 },
-                "basedpyright.disableLanguageServices": {
+                "literalenum-basedpyright.disableLanguageServices": {
                     "type": "boolean",
                     "default": false,
                     "description": "Disables type completion, definitions, and references.",
                     "scope": "resource"
                 },
-                "basedpyright.disableTaggedHints": {
+                "literalenum-basedpyright.disableTaggedHints": {
                     "type": "boolean",
                     "default": false,
                     "description": "Disable hint diagnostics with special hints for grayed-out or strike-through text.",
                     "scope": "resource"
                 },
-                "basedpyright.disableOrganizeImports": {
+                "literalenum-basedpyright.disableOrganizeImports": {
                     "type": "boolean",
                     "default": false,
                     "description": "Disables the “Organize Imports” command.",
                     "scope": "resource"
                 },
-                "basedpyright.disablePullDiagnostics": {
+                "literalenum-basedpyright.disablePullDiagnostics": {
                     "type": "boolean",
                     "default": false,
                     "description": "Disables the use of pull diagnostics from VS Code.",
@@ -1917,7 +1917,7 @@
                     "description": "Path to folder with a list of Virtual Environments.",
                     "scope": "resource"
                 },
-                "basedpyright.importStrategy": {
+                "literalenum-basedpyright.importStrategy": {
                     "type": "string",
                     "default": "fromEnvironment",
                     "enum": [
@@ -1927,43 +1927,43 @@
                     "description": "Whether to use the version of pyright installed in the project (recommended) or the one bundled with the extension (not recommended).",
                     "scope": "resource"
                 },
-                "basedpyright.analysis.inlayHints.variableTypes": {
+                "literalenum-basedpyright.analysis.inlayHints.variableTypes": {
                     "type": "boolean",
                     "default": true,
                     "description": "Whether to show inlay hints on assignments to variables.",
                     "scope": "resource"
                 },
-                "basedpyright.analysis.inlayHints.callArgumentNames": {
+                "literalenum-basedpyright.analysis.inlayHints.callArgumentNames": {
                     "type": "boolean",
                     "default": true,
                     "description": "Whether to show inlay hints on function arguments.",
                     "scope": "resource"
                 },
-                "basedpyright.analysis.inlayHints.callArgumentNamesMatching": {
+                "literalenum-basedpyright.analysis.inlayHints.callArgumentNamesMatching": {
                     "type": "boolean",
                     "default": false,
                     "description": "Whether to show inlay hints on function arguments when the input expression is a variable with the same name as the parameter.",
                     "scope": "resource"
                 },
-                "basedpyright.analysis.inlayHints.functionReturnTypes": {
+                "literalenum-basedpyright.analysis.inlayHints.functionReturnTypes": {
                     "type": "boolean",
                     "default": true,
                     "description": "Whether to show inlay hints on function return types.",
                     "scope": "resource"
                 },
-                "basedpyright.analysis.inlayHints.genericTypes": {
+                "literalenum-basedpyright.analysis.inlayHints.genericTypes": {
                     "type": "boolean",
                     "default": true,
                     "description": "Whether to show inlay hints on inferred generic types.",
                     "scope": "resource"
                 },
-                "basedpyright.analysis.useTypingExtensions": {
+                "literalenum-basedpyright.analysis.useTypingExtensions": {
                     "type": "boolean",
                     "default": false,
                     "markdownDescription": "Whether to rely on imports from the `typing_extensions` module when targeting older versions of python that do not include certain typing features such as the `@override` decorator.",
                     "scope": "resource"
                 },
-                "basedpyright.analysis.autoFormatStrings": {
+                "literalenum-basedpyright.analysis.autoFormatStrings": {
                     "type": "boolean",
                     "default": true,
                     "markdownDescription": "Whether to automatically insert an `f` in front of a string when typing a `{` inside it.",
@@ -1992,7 +1992,7 @@
     "scripts": {
         "clean": "shx rm -rf ./dist ./out README.md",
         "prepack": "npm run clean && shx cp ../../README.md . && shx cp ../../LICENSE.txt . && npm run build",
-        "prepackage": "node ./build/renamePackage.js basedpyright && cd ../pyright && node ../vscode-pyright/build/renamePackage.js pyright && cd ../vscode-pyright",
+        "prepackage": "node ./build/renamePackage.js literalenum-basedpyright && cd ../pyright && node ../vscode-pyright/build/renamePackage.js pyright && cd ../vscode-pyright",
         "package": "vsce package",
         "postpackage": "node ./build/renamePackage.js vscode-pyright && cd ../pyright && node ../vscode-pyright/build/renamePackage.js basedpyright && cd ../vscode-pyright",
         "vscode:prepublish": "node ./build/checkPackage.js && npm run clean && webpack --mode production --progress && shx cp ../../README.md .",
